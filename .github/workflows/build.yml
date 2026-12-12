@@ -1,4 +1,4 @@
-name: Build RealisticVillagers (Paper 26.2)
+name: Build RealisticVillagers (Paper 26.3)
 
 on:
   push:
@@ -167,7 +167,7 @@ jobs:
           PYEOF2
           python3 patch2.py
 
-      - name: Build plugin 26.2 (Gradle)
+      - name: Build plugin 26.3 (Gradle)
         working-directory: proj
         shell: bash
         run: gradle --no-daemon --stacktrace jar 2>&1 | tee gradle-build.log
@@ -189,7 +189,7 @@ jobs:
             if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/world/entity/EntityType.class'; then JAR="$j"; break; fi
           done
           {
-            echo '## API 26.2 (javap)'
+            echo '## API 26.3 (javap)'
             echo "jar: $JAR"
             if [ -n "$JAR" ]; then
               echo '### EntityType (villager/trader)'
@@ -201,7 +201,7 @@ jobs:
             fi
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Dump API 26.2 day du (chi chay khi loi)
+      - name: Dump API 26.3 day du (chi chay khi loi)
         if: failure()
         working-directory: proj
         shell: bash
@@ -289,7 +289,7 @@ jobs:
       - name: Upload plugin jar
         uses: actions/upload-artifact@v4
         with:
-          name: RealisticVillagers-paper-26.2
+          name: RealisticVillagers-paper-26.3
           path: proj/build/libs/RealisticVillagers-*.jar
           if-no-files-found: error
 
